@@ -1,12 +1,12 @@
 {
   "name": "tuned-tensor",
-  "version": "0.1.1",
-  "description": "Codex plugin for Tuned Tensor training with local or user-owned AWS GPUs, evaluation, and local serving.",
+  "version": "0.1.2",
+  "description": "Use TT to train, evaluate and serve models from Codex.",
   "author": {
     "name": "Tuned Tensor",
     "url": "https://tunedtensor.com/"
   },
-  "homepage": "https://tunedtensor.com/docs",
+  "homepage": "https://tunedtensor.com/tt",
   "repository": "https://github.com/tunedtensor/tuned-tensor-codex-plugin",
   "license": "MIT",
   "keywords": [
@@ -18,9 +18,9 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Tuned Tensor",
-    "shortDescription": "Build and operate Tuned Tensor behaviour specs.",
-    "longDescription": "Helps Codex use one tt pipeline for token-free training with local or user-owned AWS GPUs, local evaluation and serving, account reporting, and a local agent with managed Tuned Tensor inference or a user-selected provider and model.",
+    "displayName": "TT",
+    "shortDescription": "Train and evaluate models with TT.",
+    "longDescription": "Use the tt command to prepare a training spec, run a pipeline on your machine or your own AWS GPU, and compare model outputs.",
     "developerName": "Tuned Tensor",
     "category": "Productivity",
     "capabilities": [
@@ -29,16 +29,16 @@
       "Fine-tuning",
       "Local Serving"
     ],
-    "websiteURL": "https://tunedtensor.com/",
+    "websiteURL": "https://tunedtensor.com/tt",
     "privacyPolicyURL": "https://tunedtensor.com/privacy",
     "termsOfServiceURL": "https://tunedtensor.com/terms",
-    "brandColor": "#2563EB",
+    "brandColor": "#111111",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/logo.png",
     "defaultPrompt": [
-      "Fine-tune a Tuned Tensor model from this behaviour spec.",
-      "Serve this Tuned Tensor model locally on port 8000.",
-      "Inspect my Tuned Tensor run report and summarize regressions."
+      "Train a model with TT using this spec.",
+      "Serve this TT adapter locally on port 8000.",
+      "Review my TT run report for regressions."
     ]
   }
 }

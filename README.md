@@ -1,6 +1,6 @@
-# Tuned Tensor Codex Plugin
+# <img src="plugins/tuned-tensor/assets/logo.png" width="36" height="36" alt=""> TT for Codex
 
-This repository publishes the Tuned Tensor Codex plugin as a Git marketplace. It helps Codex use one `tt` CLI for local training, evaluation, serving, user-owned AWS GPUs, and account reporting. `tt` also runs a conversational agent on the user's laptop. The web app displays cloud runs and published local evidence.
+Use the `tt` CLI in Codex to train, evaluate and serve models. Tuned Tensor maintains the plugin and marketplace.
 
 ## Install
 

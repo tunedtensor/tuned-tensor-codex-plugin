@@ -1,6 +1,6 @@
-# Tuned Tensor Codex Plugin
+# <img src="assets/logo.png" width="36" height="36" alt=""> TT for Codex
 
-This plugin teaches agents to use the unified `tt` CLI. Root commands orchestrate locally without an account and can use a user-owned AWS GPU; `tt cloud ...` accesses TT account records. The local conversational agent can use a Tuned Tensor access token for managed inference, or a user's own provider key and model. The web app is the dashboard for cloud runs and published evidence.
+Use the `tt` CLI in Codex to train, evaluate and serve models. Tuned Tensor maintains the plugin and marketplace.
 
 ## Contents
 
