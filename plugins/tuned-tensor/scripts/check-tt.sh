@@ -1,24 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-case "${1:-}" in
-  ""|--cloud) ;;
-  *) echo "Usage: $0 [--cloud]" >&2; exit 2 ;;
-esac
-
-if ! command -v tt >/dev/null 2>&1; then
-  echo "tt CLI is not installed."
-  echo "Install it with: npm install -g @tuned-tensor/cli"
+if (( $# )); then echo "Usage: $0" >&2; exit 2; fi
+if ! command -v tt >/dev/null; then
+  echo "Install the CLI with npm install -g --ignore-scripts @tuned-tensor/cli" >&2
   exit 1
 fi
-
-echo "tt CLI: $(command -v tt)"
-tt --version || true
-tt status || true
-
-# Local work does not need an account or an account-backed network request.
-if [[ "${1:-}" == "--cloud" ]]; then
-  tt auth status || true
-  tt balance || true
-  tt usage || true
+tt --version
+if ! tt commands describe "pipeline run" --json; then
+  echo "The installed CLI lacks command discovery. Check tt pipeline run --help and upgrade for catalog support." >&2
+  exit 1
 fi
