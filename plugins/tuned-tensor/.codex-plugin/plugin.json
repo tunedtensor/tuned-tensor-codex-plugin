@@ -1,6 +1,6 @@
 {
   "name": "tuned-tensor",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Use TT to train, evaluate and serve models from Codex.",
   "author": {
     "name": "Tuned Tensor",

@@ -1,0 +1,35 @@
+name: CLI compatibility
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      cli_ref:
+        description: CLI branch or tag
+        default: main
+permissions:
+  contents: read
+jobs:
+  packaged-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: tunedtensor/tuned-tensor-cli
+          ref: ${{ inputs.cli_ref || 'main' }}
+          path: cli
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: cli
+        run: |
+          npm ci
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/tt" --ignore-scripts "./$(npm pack --silent)"
+          echo "$RUNNER_TEMP/tt/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: |
+          plugins/tuned-tensor/scripts/check-tt.sh
+          node plugins/tuned-tensor/scripts/test-tt.mjs

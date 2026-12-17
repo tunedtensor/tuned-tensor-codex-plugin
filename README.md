@@ -13,53 +13,31 @@ codex plugin add tuned-tensor@tunedtensor
 
 Start a new Codex thread after installing so the skills are available.
 
-## Included Skills
+## Using the plugin
 
-- `tuned-tensor`: CLI setup, local/cloud routing, managed or bring-your-own inference, and account reporting.
-- `tuned-tensor-fine-tune`: create and validate specs, execute one pipeline on local or AWS GPUs, and inspect evaluation reports.
-- `tuned-tensor-serve-local`: verify and serve local adapters, or download, export, and serve completed cloud models.
-
-## Requirements
-
-Install one CLI package. Node.js 22.19+ is required:
+Install the CLI on Node.js 22.19 or newer and check what the installed version supports.
 
 ```bash
 npm install -g --ignore-scripts @tuned-tensor/cli
 tt --version
-tt status
+tt commands --json
+tt commands describe "pipeline run" --json
 ```
 
-Local commands require no Tuned Tensor access token. Training additionally needs local `uv` and supported NVIDIA CUDA hardware locally or on an AWS instance:
+The setup skill checks the installation and helps select a Pi model if you want chat.
+The fine-tuning skill creates or reviews `tunedtensor.json`, previews the workflow
+and inspects results. The serving skill verifies and serves a local model.
 
-```bash
-tt init --name "Customer Support Bot" --model Qwen/Qwen3.5-2B
-# Edit tunedtensor.json, including the system prompt and both example placeholders.
-tt validate tunedtensor.json
-tt models prefetch tunedtensor.json
-tt doctor tunedtensor.json
-tt pipeline run --spec tunedtensor.json --dry-run
-```
+Workflow commands require no agent setup. For chat, choose a local endpoint
+or a provider you trust with the conversation and tool results. For AWS GPU
+execution use `runtime.gpu` in the same project file. Read the
+[AWS guide](https://github.com/tunedtensor/tuned-tensor-cli/blob/main/docs/local-runtime/aws-gpu.md)
+before incurring charges.
 
-For AWS training, follow the [AWS first-run guide](https://github.com/tunedtensor/tuned-tensor-cli/blob/main/docs/local-runtime/aws-gpu.md).
-Add `gpu` to `local-runner.json` beside your spec before running the commands
-above. You provide a running EC2 GPU, AWS credentials and SSH access. The laptop
-orchestrates `tt pipeline run`; no TT token or credits are required. Keep it
-awake until outputs return, and manage instance shutdown yourself. Hosted
-training start/estimate are retired; `tt cloud` accesses account records.
-
-For managed agent inference or account operations, use the same Tuned Tensor access token:
-
-```bash
-tt auth login
-tt agent configure --provider tunedtensor
-tt cloud runs list --summary --json
-tt balance
-tt usage
-```
-
-`tt auth login` prompts for the token with hidden input. Managed inference uses the server-selected model and needs no separate OpenRouter key. To use your own OpenRouter key and choose your own model, open `tt`, run `/login openrouter`, then `/model openrouter/<model-id>`. Agent inference choice and local/cloud execution placement are independent.
-
-These skills target CLI 0.16.0 or newer, which includes user-owned AWS GPU support. Check `tt --version` and `tt --help` before using an older installed release; local-only releases do not register account or cloud commands. `tt local ...` is a compatibility alias, not a separate tool.
+Older releases without command discovery support `tt --help` and per-command help.
+Use the installed flags. Run `plugins/tuned-tensor/scripts/check-tt.sh` to check
+compatibility or `node plugins/tuned-tensor/scripts/test-tt.mjs` to test the
+installed executable in a temporary project.
 
 ## Update
 
