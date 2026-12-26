@@ -31,7 +31,7 @@ and inspects results. The serving skill verifies and serves a local model.
 Workflow commands require no agent setup. For chat, choose a local endpoint
 or a provider you trust with the conversation and tool results. For AWS GPU
 execution use `runtime.gpu` in the same project file. Read the
-[AWS guide](https://github.com/tunedtensor/tuned-tensor-cli/blob/main/docs/local-runtime/aws-gpu.md)
+[AWS guide](https://github.com/tunedtensor/TT/blob/main/docs/local-runtime/aws-gpu.md)
 before incurring charges.
 
 Older releases without command discovery support `tt --help` and per-command help.
@@ -52,4 +52,4 @@ Start a new Codex thread after updating.
 
 - [Tuned Tensor](https://tunedtensor.com/)
 - [Documentation](https://tunedtensor.com/docs)
-- [CLI repository](https://github.com/tunedtensor/tuned-tensor-cli)
+- [CLI repository](https://github.com/tunedtensor/TT)

@@ -17,11 +17,11 @@ tt status --json
 
 If command discovery is unavailable, inspect the installed command's help. Avoid guessing missing flags. Install with `npm install -g --ignore-scripts @tuned-tensor/cli` only when requested.
 
-Use the fine-tuning skill to review or train a project. Use the serving skill to verify and serve a model. The saved project is `tunedtensor.json`. Training runs on user-controlled hardware. Read the [AWS guide](https://github.com/tunedtensor/tuned-tensor-cli/blob/main/docs/local-runtime/aws-gpu.md) before configuring an existing instance via `runtime.gpu`.
+Use the fine-tuning skill to review or train a project. Use the serving skill to verify and serve a model. The saved project is `tunedtensor.json`. Training runs on user-controlled hardware. Read the [AWS guide](https://github.com/tunedtensor/TT/blob/main/docs/local-runtime/aws-gpu.md) before configuring an existing instance via `runtime.gpu`.
 
 ## Optional Pi chat
 
-Workflow commands work independently of model selection. For chat, the user selects a tool-capable local endpoint or API provider. The provider receives chat and tool content. Keep credentials and private data out of prompts and logs. See the [local endpoint example](https://github.com/tunedtensor/tuned-tensor-cli/blob/main/docs/agent.md). Use the shell's hidden `/login` for provider credentials, then `/model` to choose a model.
+Workflow commands work independently of model selection. For chat, the user selects a tool-capable local endpoint or API provider. The provider receives chat and tool content. Keep credentials and private data out of prompts and logs. See the [local endpoint example](https://github.com/tunedtensor/TT/blob/main/docs/agent.md). Use the shell's hidden `/login` for provider credentials, then `/model` to choose a model.
 
 ```bash
 tt agent models --all --json
