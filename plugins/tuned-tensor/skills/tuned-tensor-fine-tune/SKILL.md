@@ -23,7 +23,7 @@ tt pipeline run --spec tunedtensor.json --dry-run --json
 
 The document check covers the spec alone. Project validation checks settings and reports missing cached datasets. Review hashes, stages, targets, split and warnings. Resolve conflicting legacy settings with a reviewed migration. Preview never trains or downloads.
 
-For local CUDA inspect `tt hardware`. For AWS, follow the [AWS GPU guide](https://github.com/tunedtensor/tuned-tensor-cli/blob/main/docs/local-runtime/aws-gpu.md). Use an existing running instance and set `runtime.gpu` in the spec. Keep step targets local. Verify AWS profile, SSH host identity, costs and shutdown responsibilities. A missing laptop GPU is compatible with AWS training. Adapter RL requires local CUDA.
+For local CUDA inspect `tt hardware`. For AWS, follow the [AWS GPU guide](https://github.com/tunedtensor/TT/blob/main/docs/local-runtime/aws-gpu.md). Use an existing running instance and set `runtime.gpu` in the spec. Keep step targets local. Verify AWS profile, SSH host identity, costs and shutdown responsibilities. A missing laptop GPU is compatible with AWS training. Adapter RL requires local CUDA.
 
 With authorization for host checks and downloads, run applicable checks. Skip adapter prefetch for other engines. Check revisions, licenses and disk space.
 

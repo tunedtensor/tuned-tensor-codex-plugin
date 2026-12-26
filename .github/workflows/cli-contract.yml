@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: tunedtensor/tuned-tensor-cli
+          repository: tunedtensor/TT
           ref: ${{ inputs.cli_ref || 'main' }}
           path: cli
           persist-credentials: false
